@@ -25,11 +25,14 @@ public class ExampleCommand extends Command {
 
   // Called when the command is initially scheduled.
   @Override
-  public void initialize() {}
+  public void initialize() {
+    // When the button is first pressed
+  }
 
   // Called every time the scheduler runs while the command is scheduled.
   @Override
   public void execute() {
+    // Happens repeatedly while the button is held
     if (m_subsystem.exampleCondition()){
       // do something
     }
@@ -37,11 +40,16 @@ public class ExampleCommand extends Command {
 
   // Called once the command ends or is interrupted.
   @Override
-  public void end(boolean interrupted) {}
+  public void end(boolean interrupted) {
+    // Happens when the button is released
+  }
 
   // Returns true when the command should end.
   @Override
   public boolean isFinished() {
+    // if (button b pressed) {
+    //  return true;
+    //}
     return false;
   }
 }
