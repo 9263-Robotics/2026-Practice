@@ -1,0 +1,29 @@
+{
+  "$schema": "https://config.yagsl.com/schemas/module.json",
+  "drive": {
+    "type": "talonfx_krakenx60foc",
+    "id": 8,
+    "canbus": ""
+  },
+  "angle": {
+    "type": "sparkmax_neo",
+    "id": 7,
+    "canbus": ""
+  },
+  "inverted": {
+    "drive": true,
+    "angle": true
+  },
+  "absoluteEncoder": {
+    "type": "thrifty_analog",
+    "id": 0,
+    "channel": 3,
+    "canbus": ""
+  },
+  "absoluteEncoderOffset": 150.38081138584494,
+  "absoluteEncoderInverted": false,
+  "location": {
+    "front": -11.125,
+    "left": -11.125
+  }
+}

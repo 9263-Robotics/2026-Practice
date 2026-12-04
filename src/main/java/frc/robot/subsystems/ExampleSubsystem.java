@@ -6,20 +6,29 @@ package frc.robot.subsystems;
 
 import com.ctre.phoenix6.hardware.TalonFX;
 
-import edu.wpi.first.wpilibj.shuffleboard.Shuffleboard;
-import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.SubsystemBase;
+import org.wpilib.networktables.FloatPublisher;
+import org.wpilib.networktables.NetworkTable;
+import org.wpilib.networktables.NetworkTableInstance;
 
 public class ExampleSubsystem extends SubsystemBase {
   /** Creates a new ExampleSubsystem. */
   TalonFX motor;
   public ExampleSubsystem() {
-    Shuffleboard.getTab(getName()).addFloat("test float", () -> {
-      float a = 0.1f;
-      float b = 2.3f;
-      return a*b;
-    });
-    motor = new TalonFX(14);
+    NetworkTableInstance inst = NetworkTableInstance.getDefault();
+    NetworkTable table = inst.getTable("Eye decay");
+    FloatPublisher testPub = table.getFloatTopic("test float").publish();
+
+    float a = 0.1f;
+    float b = 2.3f;
+    testPub.set(a*b);
+    // Shuffleboard.getTab(getName()).addFloat("test float", () -> {
+    //   float a = 0.1f;
+    //   float b = 2.3f;
+    //   return a*b;
+    // });
+    motor = new TalonFX(14, null);
   }
 
   /**
@@ -30,37 +39,37 @@ public class ExampleSubsystem extends SubsystemBase {
   public Command exampleMethodCommand() {
     //note: these commands aren't actually running since they're not being returned
     //      they are just here for reference
-    run(() -> {
-      // runs repeatedly, like execute()
-    });
+    // run(() -> {
+    //   // runs repeatedly, like execute()
+    // });
 
-    runEnd(() -> {
-      // runs repeatedly, like execute()
-    }, () -> {
-      // runs when the command ends, like end()
-    });
+    // runEnd(() -> {
+    //   // runs repeatedly, like execute()
+    // }, () -> {
+    //   // runs when the command ends, like end()
+    // });
 
-    startEnd(() -> {
-      // Runs once, like initialize()
-    }, () -> {
-      // Runs when the command ends, like end()
-    });
+    // startEnd(() -> {
+    //   // Runs once, like initialize()
+    // }, () -> {
+    //   // Runs when the command ends, like end()
+    // });
 
-    startRun(() -> {
-      // Runs once, like initialize()
-    }, () -> {
-      // Runs repeatedly, like execute()
-    });
+    // startRun(() -> {
+    //   // Runs once, like initialize()
+    // }, () -> {
+    //   // Runs repeatedly, like execute()
+    // });
 
-    runOnce(() -> {
-      // runs once, like initialize()
-    });
+    // runOnce(() -> {
+    //   // runs once, like initialize()
+    // });
   
     // Inline construction of command goes here.
     // Subsystem::RunOnce implicitly requires `this` subsystem.
     return runOnce(
         () -> {
-          motor.set(0.2f);
+          motor.setThrottle(0.2);
         });
   }
 
@@ -77,7 +86,7 @@ public class ExampleSubsystem extends SubsystemBase {
   @Override
   public void periodic() {
     // This method will be called once per scheduler run
-    motor.set(0.1);
+    motor.setThrottle(0.1);
   }
 
   @Override
