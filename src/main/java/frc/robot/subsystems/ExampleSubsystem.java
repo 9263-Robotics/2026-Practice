@@ -4,15 +4,17 @@
 
 package frc.robot.subsystems;
 
+import edu.wpi.first.wpilibj.PS5Controller; 
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
 public class ExampleSubsystem extends SubsystemBase {
   /** Creates a new ExampleSubsystem. */
   public ExampleSubsystem() {
-
   }
 
+  private final PS5Controller m_controller = new PS5Controller(0);
   /**
    * Example command factory method.
    *
@@ -39,6 +41,8 @@ public class ExampleSubsystem extends SubsystemBase {
 
   @Override
   public void periodic() {
+     boolean isR2Pressed = m_controller.getR2Button();
+    SmartDashboard.putBoolean("Intake Active", isR2Pressed);
     // This method will be called once per scheduler run
   }
 
