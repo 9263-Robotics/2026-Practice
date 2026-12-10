@@ -13,7 +13,7 @@ import com.ctre.phoenix6.hardware.TalonFX;
 
 public class ExampleSubsystem extends SubsystemBase {
   /** Creates a new ExampleSubsystem. */
-
+  
   public TalonFX motor;
 
   public ExampleSubsystem() {
@@ -24,6 +24,8 @@ public class ExampleSubsystem extends SubsystemBase {
     });
     motor = new TalonFX(14);
   }
+
+  
 
   /**
    * Example command factory method.
@@ -63,6 +65,9 @@ public class ExampleSubsystem extends SubsystemBase {
   public void periodic() {
     // This method will be called once per scheduler run
     //motor.set(0.1);
+    intakePID.setSetPivot(intakeSetPoint);
+    intakeMotor1.set(intakePID.calculate(intakeMotor1.getEncoder().getPosition()));
+    intakeMotor2.set(intakePID.calculate(intakeMotor2.getEncoder().getPosition()));
   }
 
   @Override
