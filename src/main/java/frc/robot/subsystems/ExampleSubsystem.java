@@ -11,21 +11,24 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import com.revrobotics.spark.SparkMax;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
+import edu.wpi.first.math.controller.PIDController;
+
 
 public class ExampleSubsystem extends SubsystemBase {
   public TalonFX motor;
   public final float mspeed = 0.3f;
+  double setpoint = 0.0;
+  SparkMax motor1 = new SparkMax(1,MotorType.kBrushless);
+  PIDController PID = new PIDController(0.1, 0.0, 0.0); 
   /** Creates a new ExampleSubsystem. */
   public ExampleSubsystem() {
     Shuffleboard.getTab(getName()).addFloat("Motor Speed", () -> {
       return mspeed;
     });
-Shuffleboard.getTab(getName()).addFloat("Sparkmax motor position", () -> {
-      motor.getEncoder().getPosition()
-    });
     motor = new TalonFX(14);
-      SparkMax motor1 = new SparkMax(1,MotorType.kBrushless);
-      }
+    motor1.set(0.1);
+    motor1.getEncoder().getPosition();
+    }
   /**
    * Example command factory method.
    *
@@ -43,6 +46,7 @@ Shuffleboard.getTab(getName()).addFloat("Sparkmax motor position", () -> {
           motor.set(0.3);
         });
 
+
       }
 
   /**
@@ -58,8 +62,16 @@ Shuffleboard.getTab(getName()).addFloat("Sparkmax motor position", () -> {
   @Override
   public void periodic() {
     // This method will be called once per scheduler run
-    motor.set(mspeed);
-    motor1.set(0.1);
+    motor.set(mspeed); // talonfx motor
+
+    PID.setSetpoint(setpoint);
+    motor1.set(PID.calculate(motor1.getEncoder().getPosition()));
+  }
+
+  public Command goToExampleSetpoint(){
+    return runOnce(() -> {
+    setpoint = 5; // Returns a command which simply sets the setpoint variable
+    });
   }
 
   @Override
