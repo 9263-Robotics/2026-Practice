@@ -40,11 +40,11 @@ public TalonFX motor;
     // Subsystem::RunOnce implicitly requires `this` subsystem.
     return runEnd(
         () -> {
-           motor.set(0.12)
+           motor.set(0.12);
           
         },
         () -> {
-          motor.set(0)
+          motor.set(0);
 
         } );
         
