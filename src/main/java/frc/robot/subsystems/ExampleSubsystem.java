@@ -7,10 +7,15 @@ package frc.robot.subsystems;
 import edu.wpi.first.wpilibj.shuffleboard.Shuffleboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
-
+import com.ctre.phoenix6.hardware.TalonFX;
 public class ExampleSubsystem extends SubsystemBase {
+TalonFX motor;
   /** Creates a new ExampleSubsystem. */
   public ExampleSubsystem() {
+  
+   motor = new TalonFX(1);
+   motor.set(0.15);
+
     Shuffleboard.getTab(getName()).addFloat("test float", () -> {
       float a = 0.1f;
       float b = 2.3f;
@@ -22,6 +27,8 @@ public class ExampleSubsystem extends SubsystemBase {
       return a/b;
     });
   }
+
+
 
   /**
    * Example command factory method.
