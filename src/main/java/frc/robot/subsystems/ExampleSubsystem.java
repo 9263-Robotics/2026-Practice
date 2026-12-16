@@ -9,7 +9,7 @@ import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import com.ctre.phoenix6.hardware.TalonFX;
 public class ExampleSubsystem extends SubsystemBase {
-TalonFX motor;
+public TalonFX motor;
   /** Creates a new ExampleSubsystem. */
   public ExampleSubsystem() {
   
@@ -38,10 +38,16 @@ TalonFX motor;
   public Command exampleMethodCommand() {
     // Inline construction of command goes here.
     // Subsystem::RunOnce implicitly requires `this` subsystem.
-    return runOnce(
+    return runEnd(
         () -> {
-          /* one-time action goes here */
-        });
+           motor.set(0.12)
+          
+        },
+        () -> {
+          motor.set(0)
+
+        } );
+        
   }
 
   /**
