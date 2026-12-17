@@ -9,9 +9,16 @@ import com.ctre.phoenix6.hardware.TalonFX;
 import edu.wpi.first.wpilibj.shuffleboard.Shuffleboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import edu.wpi.first.math.controller.PIDController;
+import com.revrobotics.spark.SparkMax;
+import com.revrobotics.spark.SparkLowLevel.MotorType;
+import edu.wpi.first.math.controller.PIDController;
+
 
 public class ExampleSubsystem extends SubsystemBase {
   TalonFX motor14;
+  SparkMax motor1Max;
+  PIDController 
   /** Creates a new ExampleSubsystem. */
   public ExampleSubsystem() {
      
@@ -26,7 +33,15 @@ public class ExampleSubsystem extends SubsystemBase {
       float b = 4.1112f;
       return a*b;
     });
+
+    SparkMax motor1Max = new SparkMax(1, MotorType.kBrushless);
+    motor1Max.set(0.1);
+    motor1Max.getEncoder().getPosition();
+
+    double setpoint = 0.0;
+    PIDController PID = new PIDController(0.1, 0.0, 0.0);
   }
+
 
   /**
    * Example command factory method.
@@ -56,6 +71,8 @@ public class ExampleSubsystem extends SubsystemBase {
   public void periodic() {
     // This method will be called once per scheduler run
     motor14.set (0.25);
+    PID.setSetpoint(setpoint);
+    motor.set(PID.calculate(motor.getEncoder().getPosition()));
   }
 
 
